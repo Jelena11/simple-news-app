@@ -5,8 +5,6 @@ A Python application that fetches up to 20 of the latest news articles from the 
 
 ## Prerequisites
 - Python 3.x
-- `requests` library
-- `python-dotenv` library
 
 ## Setup
 
@@ -19,7 +17,7 @@ A Python application that fetches up to 20 of the latest news articles from the 
 
 2.  **Install dependencies:**
     ```bash
-    pip install requests python-dotenv
+    pip install -r requirements.txt
     ```
 
 3.  **Create a `.env` file:**
