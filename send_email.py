@@ -1,10 +1,12 @@
 import os
 import smtplib, ssl
 from dotenv import load_dotenv
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 
 load_dotenv()
 
-def send_email(message):
+def send_email(message, subject="News Update"):
     host = "smtp.gmail.com"
     port = 465
 
@@ -12,19 +14,21 @@ def send_email(message):
     mail_sender = os.getenv("MAIL_SENDER")
     sender_password = os.getenv("SENDER_PASSWORD")
 
-
-    username = mail_sender
-    password = sender_password
-
     # RECEIVER
     mail_receiver = os.getenv("MAIL_RECEIVER")
 
-    receiver = mail_receiver
-
-
-    context = ssl.create_default_context()
     context = ssl._create_unverified_context()
 
+    # Create a multipart message and set headers
+    email_message = MIMEMultipart()
+    email_message["From"] = mail_sender
+    email_message["To"] = mail_receiver
+    email_message["Subject"] = subject
+
+    # Add body to email
+    email_message.attach(MIMEText(message, "html"))
+
+
     with smtplib.SMTP_SSL(host, port, context=context) as server:
-        server.login(username, password)
-        server.sendmail(username, receiver, message.encode('utf-8'))
+        server.login(mail_sender, sender_password)
+        server.sendmail(mail_sender, mail_receiver, email_message.as_string().encode('utf-8'))
