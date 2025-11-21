@@ -10,7 +10,8 @@ load_dotenv()
 key_word = os.getenv("KEY_WORD")
 
 # time delta
-d = int(input("I am interested in news in the last (eg. 1,7,30,365) days: "))
+#d = int(input("I am interested in news in the last (eg. 1,7,30,365) days: "))
+d = 7
 t = date.today() - timedelta(days=d)
 
 

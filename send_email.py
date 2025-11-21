@@ -12,6 +12,8 @@ def send_email(message, subject="News Update"):
 
     # SENDER
     mail_sender = os.getenv("MAIL_SENDER")
+
+    # to setup the password go to https://myaccount.google.com/apppasswords
     sender_password = os.getenv("SENDER_PASSWORD")
 
     # RECEIVER
